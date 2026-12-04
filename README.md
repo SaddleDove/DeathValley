@@ -46,6 +46,56 @@ The console is plain semantic HTML. There is no CSS, no JavaScript, no web font,
 no image, and no client-side rendering. It looks like a 1998 university records
 page on purpose. The design constraints are in [DESIGN.md](DESIGN.md).
 
+## Screenshots
+
+Taken from a freshly created demo vault at 1100 px wide and 2x scale. Every page
+below is server-rendered by `core/src/webui.rs`: no stylesheet, no script, no
+image. The browser supplies the type and the link colours.
+
+**Create or unlock** — one passphrase, an optional second one for the decoy vault.
+
+![Create wallet page: passphrase, repeat passphrase, optional second passphrase](docs/screenshots/unlock.png)
+
+**Wallet** — root DID, key version, credential counts, ledger integrity, weekly
+quota, will state.
+
+![Wallet page: root DID, key version, DID document hash, credential counts, ledger integrity, quota, and will state](docs/screenshots/wallet.png)
+
+**Identity wardrobe** — five contexts, each with an allowed credential list, a
+field cap, and the threats it answers. The emergency context is sealed at cap 0.
+
+![Identity wardrobe page: five contexts with allowed credentials, field caps, and threat labels](docs/screenshots/wardrobe.png)
+
+**Credentials** — type, issuer, status, expiry, and revoke. Claim values stay
+hidden behind a link so a glance at the page reveals no health or gender data.
+
+![Credentials page: five simulated credentials with issuer DIDs, expiry dates, and per-row actions](docs/screenshots/credentials.png)
+
+**Request** — build a verifier request from `Type|predicate|mode` lines and see
+what the minimality guard refuses before any proof exists.
+
+![New request page: a request form with per-line Type, predicate, and mode fields](docs/screenshots/request.png)
+
+**Location fog** — a coordinate turned into a geohash prefix and a distance
+bucket, plus blind zones that emit only a region.
+
+![Location fog page: fogged coordinate, distance bucket, per-verifier pseudonyms, and blind zones](docs/screenshots/location.png)
+
+**Safety** — check-in, distress routing to the chosen-family contacts the wallet
+seeds, digital will, and guardian recovery.
+
+![Safety page: check-in, distress routing, digital will, and guardian recovery sections](docs/screenshots/safety.png)
+
+**Docs, in the console itself** — what it protects, what it does not, and the
+test coverage, written where the person using it will read it.
+
+![Documentation page inside the console: what it does and does not protect, plus test coverage](docs/screenshots/docs.png)
+
+`web/index.html` is the same material as a static page, for people who have not
+built the binary yet. It is documentation, not the application:
+
+![Static overview page: threat model, repository layout, and mechanism table, with no stylesheet](docs/screenshots/overview.png)
+
 ## Repository layout
 
 ```
@@ -62,6 +112,7 @@ core/src/bin/dvweb.rs  Loopback HTTP server
 core/src/bin/wallet.rs Interactive CLI
 core/src/bin/demo.rs   Fixed terminal report
 docs/RESEARCH.md       Standards, threat evidence, competitive landscape
+docs/screenshots/      Console screenshots used by this README
 web/index.html         Static semantic HTML overview (documentation, not the app)
 DESIGN.md              Interface rules for the console
 ```
