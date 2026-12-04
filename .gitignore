@@ -1,0 +1,15 @@
+target/
+web/pkg/
+dist/
+node_modules/
+*.tsbuildinfo
+*.dv
+*.dv.tmp
+wallet.dv
+.screenshots/.tmp
+
+
+# local working notes and agent scratch, not part of the project
+交接工作.txt
+.codebuddy/
+.screenshots/

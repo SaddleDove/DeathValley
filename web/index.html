@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DeathValley</title>
+  </head>
+  <body>
+    <h1>DeathValley</h1>
+    <p>A local-first credential wallet built around threats queer people actually face. It is a working prototype: issuers, status lists, and verifiers are simulated in one process.</p>
+
+    <h2>Threat model</h2>
+    <ul>
+      <li>Forced outing by family or acquaintances</li>
+      <li>Location triangulation from distance and timing</li>
+      <li>Medical discrimination and diagnosis leakage</li>
+      <li>Screenshot forwarding of intimate identity material</li>
+      <li>Issuer metadata callbacks revealing when a credential was used</li>
+      <li>Coercion at borders or in person</li>
+    </ul>
+
+    <h2>Repository layout</h2>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Path</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cargo.toml</td>
+          <td>Workspace root; enables cargo test from the repository root</td>
+        </tr>
+        <tr>
+          <td>core/src/</td>
+          <td>Rust core: identity, SD-JWT, zero-knowledge proofs, vault, status list, features, engine</td>
+        </tr>
+        <tr>
+          <td>core/src/webui.rs</td>
+          <td>Server-rendered HTML console; no CSS, no JavaScript</td>
+        </tr>
+        <tr>
+          <td>core/src/bin/dvweb.rs</td>
+          <td>Loopback HTTP server for the console</td>
+        </tr>
+        <tr>
+          <td>core/src/bin/wallet.rs</td>
+          <td>Interactive CLI wallet</td>
+        </tr>
+        <tr>
+          <td>core/src/bin/demo.rs</td>
+          <td>Fixed terminal verification report</td>
+        </tr>
+        <tr>
+          <td>DESIGN.md</td>
+          <td>Interface rules for the console</td>
+        </tr>
+        <tr>
+          <td>docs/RESEARCH.md</td>
+          <td>Standards research and threat-model rationale</td>
+        </tr>
+        <tr>
+          <td>web/index.html</td>
+          <td>Pure HTML skeleton document; no CSS, no JavaScript</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Queer-native mechanisms</h2>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Mechanism</th>
+          <th>Threat addressed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Identity Wardrobe: five contexts with their own allowed credentials and threat labels</td>
+          <td>Coming out is continuous, not binary; emergency context sealed by default</td>
+        </tr>
+        <tr>
+          <td>Weak Trust Circle: self-assertion plus community endorsement, verifier-set threshold</td>
+          <td>No global identity truth that can be used to out someone</td>
+        </tr>
+        <tr>
+          <td>Chosen-family safety routing: real decoy state and fogged distress packets</td>
+          <td>Coercion; biological family is never a fallback</td>
+        </tr>
+        <tr>
+          <td>Digital Will: dead-man switch with selective release</td>
+          <td>Forced outing by biological family after death or disappearance</td>
+        </tr>
+        <tr>
+          <td>Location Fog: geohash, distance buckets, blind zones, pairwise pseudonyms</td>
+          <td>Location triangulation and home inference</td>
+        </tr>
+        <tr>
+          <td>Weekly quota token</td>
+          <td>Community abuse prevention without a global identity</td>
+        </tr>
+        <tr>
+          <td>Consent Ledger and Minimality Guard</td>
+          <td>Untracked disclosure and over-broad verification requests</td>
+        </tr>
+        <tr>
+          <td>Pairwise DIDs and Bitstring Status List</td>
+          <td>Cross-verifier correlation and issuer metadata callbacks; lists are signed by the issuer</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Identity Wardrobe contexts</h2>
+    <ul>
+      <li>Gender-affirming care — medical discrimination, diagnosis leakage</li>
+      <li>Queer community gate — attendee-list harvesting, outing</li>
+      <li>Dating safety layer — location triangulation, screenshot forwarding</li>
+      <li>Trusted partner — intimate partner coercion</li>
+      <li>Emergency / chosen family — forced outing by biological family</li>
+    </ul>
+
+    <h2>Use</h2>
+    <p>Start the local console and open the printed URL:</p>
+    <pre>cargo run --bin dvweb</pre>
+    <p>The first visit creates an encrypted vault at <code>wallet.dv</code>. The console has no CSS and no JavaScript. Pages cover credentials, the wardrobe, requests, presentations, audit, status lists, location fog, safety controls, backup, and events.</p>
+    <p>The CLI remains available:</p>
+    <pre>cargo run --bin wallet</pre>
+    <p>Plaintext save and load were removed. Use backup export and import, or the console, which always encrypts.</p>
+
+    <h2>Verification</h2>
+    <p>Run the Rust tests, strict clippy, the terminal demo, and the console end-to-end script:</p>
+    <pre>cargo test
+cargo clippy --all-targets -- -D warnings
+cargo run --bin demo
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/console_e2e.ps1</pre>
+    <p>The console script drives the loopback interface through 49 user-visible checks. See README.md for details.</p>
+
+    <h2>Security boundaries</h2>
+    <ul>
+      <li>The pseudonymous mode signs a claim digest with a pairwise key. It is not BBS and is not pairing-based.</li>
+      <li>The range proof is a valid sigma protocol but larger than Bulletproofs or Groth16.</li>
+      <li>Location fog exposes an epsilon parameter without a formal sensitivity analysis.</li>
+      <li>Quota tokens are linkable across verifiers within the same week.</li>
+      <li>The duress decoy protects the file and the interface, not process memory or a forensic image.</li>
+      <li>Guardian shares live in the same vault in this prototype.</li>
+      <li>No technical system can recall content already screenshotted.</li>
+      <li>Issuers, status lists, and verifiers are simulated in-process.</li>
+    </ul>
+  </body>
+</html>
